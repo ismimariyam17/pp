@@ -1,13 +1,13 @@
 package database
 
 import (
-    "log" 
-    "os"
+	"log"
+	"os"
 
-    "github.com/Dzox13524/PA_Funcpro_Kel12/internal/domain"
-    "github.com/Dzox13524/PA_Funcpro_Kel12/internal/middleware"
-    "github.com/glebarez/sqlite"
-    "gorm.io/gorm"
+	"github.com/Dzox13524/PA_Funcpro_Kel12/internal/domain"
+	"github.com/Dzox13524/PA_Funcpro_Kel12/internal/middleware"
+	"github.com/glebarez/sqlite"
+	"gorm.io/gorm"
 )
 
 func NewConnection() *gorm.DB {
@@ -24,6 +24,7 @@ func NewConnection() *gorm.DB {
 
     err = db.AutoMigrate(
         &domain.User{},
+        &domain.Product{},
     )
     if err != nil {
         log.Fatalf("Gagal melakukan AutoMigrate: %v", err)
